@@ -1,4 +1,4 @@
-# imagem-ascii
+# imagem-ascii ISTO É UM ERRO DE TESTE
 
 Converte imagens em **arte ASCII** com Python: um desenho feito só com caracteres, que se pode mostrar no terminal, guardar num ficheiro ou colar dentro de um código.
 
