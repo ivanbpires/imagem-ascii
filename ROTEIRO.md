@@ -2,6 +2,8 @@
 
 Este ficheiro é o **diário de bordo** do projeto: mostra como ele foi construído, fase a fase, enquanto aprendia **Python** e **Git**.
 
+**Estado:** ✅ concluído (versão `v1.0`).
+
 **Repositórios:** [GitHub](https://github.com/ivanbpires/imagem-ascii) · [GitLab](https://gitlab.com/ivanbpires/imagem-ascii)
 
 Cada fase termina com um commit e uma tag (`fase-01`, `fase-02`, ...). Para ver o código exatamente como estava numa fase, abre a tag no GitHub/GitLab ou corre `git checkout fase-03`.
@@ -20,7 +22,7 @@ Cada fase termina com um commit e uma tag (`fase-01`, `fase-02`, ...). Para ver 
 | 5 | Biblioteca (`ascii_art.py`) + `main.py` com menu | `git mv`, branches e `merge` | ⭐ | ✅ |
 | 6 | Tratamento de erros + inverter o brilho e escolher os caracteres | Branch + merge, versão `v0.1` | ⭐ | ✅ |
 | 7 | Guardar em `.txt` + gerar `print(r"...")` prontos a colar | Ignorar ficheiros gerados, issues | 🔸 | ✅ |
-| 8 | README final, `requirements.txt`, licença | `pull`, `revert`, release `v1.0` | ⭐ | ⬜ |
+| 8 | README final, `requirements.txt`, licença | `pull`, `revert`, release `v1.0` | ⭐ | ✅ |
 | Bónus | Versão colorida (ANSI) | — | ⚪ | ⬜ |
 
 ---
@@ -292,22 +294,35 @@ git push gitlab fase-07
 
 ---
 
-# Fases planeadas
+## Fase 8 — Publicação final
 
----
+**Objetivo:** deixar o projeto pronto e com aspeto profissional para outras pessoas usarem, e publicar a versão `v1.0`.
 
-## Fase 8 — Publicação final ⭐ *(~1 h)*
+**O que se aprendeu (Python):**
+- `requirements.txt`: a lista das bibliotecas de que o projeto precisa, instaladas de uma vez com `pip install -r requirements.txt`.
+- Um README completo: o que faz, instalação, como usar, como usar como biblioteca, estrutura e créditos.
 
-**Objetivo:** deixar o projeto pronto e com aspeto profissional para outras pessoas usarem.
+**O que se aprendeu (Git):**
+- Criar um ficheiro (a licença MIT) **no site** e trazê-lo para o computador com `git pull`.
+- `git revert`: desfazer um commit **já enviado**, com um commit novo que o anula (o histórico não é apagado).
+- **Releases:** a versão `v1.0` publicada no GitHub e no GitLab, com notas da versão.
 
-**Vai aprender (Python):**
-- `requirements.txt` (`pip install -r requirements.txt`).
-- README final: o que faz, instalação, uso como programa e como biblioteca.
-
-**Vai aprender (Git):**
-- Acrescentar a licença (MIT) pelo site e trazê-la para o computador com `git pull`.
-- `git revert`: desfazer um commit já enviado, sem apagar o histórico.
-- **Release `v1.0`** no GitHub e no GitLab.
+**Comandos Git:**
+```bash
+git pull origin main
+git push gitlab
+git add .
+git commit -m "Fase 8: README final e requirements.txt"
+git push origin
+git push gitlab
+git revert HEAD --no-edit
+git tag fase-08
+git tag -a v1.0 -m "Versão 1.0"
+git push origin fase-08
+git push gitlab fase-08
+git push origin v1.0
+git push gitlab v1.0
+```
 
 ---
 
