@@ -14,3 +14,14 @@ Ivan Botelho — [GitHub](https://github.com/ivanbpires) · [GitLab](https://git
 1. Instala a biblioteca Pillow: `python -m pip install pillow`
 2. Coloca a imagem na pasta `imagens/` com o nome `carinha.png`.
 3. Corre o programa: `python conversor.py`
+
+## Usar no teu próprio código
+
+A conversão é uma função, `imagem_para_ascii`, que devolve o desenho como texto:
+
+```python
+from conversor import imagem_para_ascii
+
+desenho = imagem_para_ascii("imagens/carinha.png")
+print(desenho)
+```
