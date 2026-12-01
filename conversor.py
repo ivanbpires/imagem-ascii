@@ -1,35 +1,41 @@
-# aqui é o nosso conversor, faz parte da FASE 3 do projeto, onde a conversão passou a ser uma função
-# a função transforma qualquer imagem em arte ASCII e devolve o desenho, em vez de mostrar direto
+# aqui é o nosso conversor, faz parte da FASE 4 do projeto
+# agora a largura é escolhida por quem chama a função, e a altura é calculada sozinha
 
 from PIL import Image
-# PIL é a biblioteca Pillow (instalada com o python -m pip install pillow) comando que usei no terminal e conforme passo a passo do roteiro/readme
+# PIL é a biblioteca Pillow (instalada com o python -m pip install pillow)
 # a Image é a parte da biblioteca que abre e mexe em imagens
 
 
-def imagem_para_ascii(caminho):
+def imagem_para_ascii(caminho, largura=80):
     """Abre a imagem do caminho indicado e devolve-a como texto (arte ASCII)."""
-    # aqui criamos a função, o caminho é o parametro, ou seja, onde está a imagem que a função vai receber
-    # a frase entre as 3 aspas é a docstring, que diz o que a função faz
+    # aqui a função recebe dois parametros: o caminho da imagem e a largura
+    # o largura=80 é o valor por omissão: se quem chamar não disser a largura, usa 80
 
     caracteres = " .:-=+*#%@"
-    # a logica aqui é usar um contraste de escuro a mais claro das imagens
-    # onde o espaço vai ser mais escuro e vai ficando mais claro que é o @
-    # cada um vai representar um nivel de brilho
-
-    largura = 80
-    altura = 44
-    # aqui guardamos o tamanho em variaveis, assim se eu quiser a imagem maior mudo só aqui
-    # e ela muda no resize e nos dois range ao mesmo tempo
+    # do mais escuro (espaço) ao mais claro (@), cada um é um nivel de brilho
 
     foto = Image.open(caminho)
     # aqui vai abrir a imagem que a função recebeu no caminho
 
+    proporcao = foto.height / foto.width
+    # aqui vemos a forma da imagem: altura a dividir pela largura (em pixels)
+    # ex.: uma imagem de 400 x 300 dá 300 / 400 = 0.75
+
+    altura = int(largura * proporcao * 0.5)
+    # a altura é calculada sozinha, para a imagem não ficar esticada nem esmagada
+    # o 0.5 é porque um caractere no terminal é quase o dobro de alto do que de largo
+    # o int() tira as casas decimais, porque não existe meia linha
+
+    if altura < 1:
+        altura = 1
+        # aqui é só uma proteção: uma imagem muito comprida e baixa podia dar altura 0
+
     foto = foto.convert("L").resize((largura, altura))
-    # o convert("L") será o nosso tons de cinza, cada pixel passa a ser um brilho de 0 (preto) a 255 (branco)
-    # o resize((largura, altura)) vai encolher para 80 colunas x 44 linhas, cada pixel vai virar um caractere
+    # o convert("L") é o nosso tons de cinza, cada pixel passa a ser um brilho de 0 a 255
+    # o resize encolhe para o tamanho calculado, cada pixel vai virar um caractere
 
     texto = ""
-    # aqui começa vazio e vai juntar o desenho todo, linha a linha (é o nosso acumulador)
+    # aqui começa vazio e vai juntar o desenho todo, linha a linha (o nosso acumulador)
 
     for y in range(altura):
         # aqui o y será a linha de cima para baixo
@@ -39,21 +45,20 @@ def imagem_para_ascii(caminho):
             brilho = foto.getpixel((x, y))
             # o brilho do pixel nessa posição de 0 a 255
             indice = brilho * len(caracteres) // 256
-            # na codigo da linha acima, vamos transformar o 0-255 numa posição da lista: 0 a 9
-            # é 256 porque de 0 a 255 são 256 valores
+            # transforma o 0-255 numa posição da lista: 0 a 9
             linha += caracteres[indice]
             # junta o caractere à linha
         texto += linha + "\n"
-        # antes aqui era o print(linha), agora em vez de mostrar, junta a linha ao texto
-        # o \n é a quebra de linha, para cada linha ficar por baixo da outra
+        # junta a linha ao texto, com a quebra de linha no fim
 
     return texto
     # aqui a função devolve o desenho completo para quem chamou ela
 
 
 desenho = imagem_para_ascii("imagens/carinha.png")
-# aqui chamamos a função com o caminho da imagem
-# o desenho fica guardado na variavel, mas ainda não aparece no terminal
-
+# aqui chamamos a função sem dizer a largura, então usa a de omissão (80)
 print(desenho)
-# só aqui o desenho aparece no terminal
+
+desenho_pequeno = imagem_para_ascii("imagens/carinha.png", largura=40)
+# aqui chamamos a mesma função, mas com largura 40: o desenho sai mais pequeno
+print(desenho_pequeno)

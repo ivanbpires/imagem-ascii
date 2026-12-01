@@ -25,3 +25,11 @@ from conversor import imagem_para_ascii
 desenho = imagem_para_ascii("imagens/carinha.png")
 print(desenho)
 ```
+
+from conversor import imagem_para_ascii
+
+desenho = imagem_para_ascii("imagens/carinha.png")              # largura 80
+desenho_pequeno = imagem_para_ascii("imagens/carinha.png", 40)  # largura 40
+print(desenho)
+
+A altura é calculada automaticamente, para a imagem manter a proporção.
