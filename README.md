@@ -12,8 +12,8 @@ Ivan Botelho — [GitHub](https://github.com/ivanbpires) · [GitLab](https://git
 ## Como usar
 
 1. Instala a biblioteca Pillow: `python -m pip install pillow`
-2. Coloca a imagem na pasta `imagens/` com o nome `carinha.png`.
-3. Corre o programa: `python conversor.py`
+2. Coloca as tuas imagens na pasta `imagens/`.
+3. Corre o programa e escolhe a imagem pelo número: `python main.py`
 
 ## Usar no teu próprio código
 
@@ -32,4 +32,7 @@ desenho = imagem_para_ascii("imagens/carinha.png")              # largura 80
 desenho_pequeno = imagem_para_ascii("imagens/carinha.png", 40)  # largura 40
 print(desenho)
 
+from ascii_art import imagem_para_ascii
+
 A altura é calculada automaticamente, para a imagem manter a proporção.
+

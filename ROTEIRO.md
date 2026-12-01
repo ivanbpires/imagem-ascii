@@ -8,21 +8,20 @@ Cada fase termina com um commit e uma tag (`fase-01`, `fase-02`, ...). Para ver 
 
 ## Visão geral
 
-| Fase | Python | Git | Estado |
-|---|---|---|---|
-| 0 | — | Contas, `git config`, repositórios vazios no GitHub e no GitLab | ✅ |
-| 1 | Estrutura do projeto e README inicial | `init`, `add`, `commit`, primeiro `push` para os dois | ✅ |
-| 2 | O conversor a funcionar (imagem fixa) | `status` e `diff` | ✅ |
-| 3 | Função que devolve o texto | Mensagens de commit e `log` | ✅ |
-| 4 | Largura e proporção como parâmetros | `restore` (desfazer antes do commit) | ⬜ |
-| 5 | Módulo `ascii_art.py` + `main.py` + `if __name__` | Mover ficheiros e `.gitignore` | ⬜ |
-| 6 | Menu para escolher a imagem | Branches e `merge` | ⬜ |
-| 7 | Tratamento de erros (`try/except`) | Branch + merge (outra vez) | ⬜ |
-| 8 | Inverter o brilho e escolher os caracteres | Tags: versão `v0.1` | ⬜ |
-| 9 | Guardar o resultado num `.txt` | Ignorar ficheiros gerados | ⬜ |
-| 10 | Gerar `print(r"...")` prontos a colar | Issues | ⬜ |
-| 11 | Versão colorida (ANSI) | `revert` | ⬜ |
-| 12 | README final, `requirements.txt`, licença | Release `v1.0` | ⬜ |
+**Tipo:** ⭐ essencial · 🔸 útil · ⚪ opcional (bónus). **Estado:** ✅ feita · ⬜ por fazer.
+
+| Fase | Python | Git | Tipo | Estado |
+|---|---|---|---|---|
+| 0 | — | Contas, `git config`, repositórios vazios no GitHub e no GitLab | ⭐ | ✅ |
+| 1 | Estrutura do projeto e README inicial | `init`, `add`, `commit`, primeiro `push` para os dois | ⭐ | ✅ |
+| 2 | O conversor a funcionar (imagem fixa) | `status` e `diff` | ⭐ | ✅ |
+| 3 | Função que devolve o texto | Mensagens de commit e `log` | ⭐ | ✅ |
+| 4 | Largura e proporção como parâmetros | `restore` (desfazer antes do commit) | ⭐ | ✅ |
+| 5 | Biblioteca (`ascii_art.py`) + `main.py` com menu | `git mv`, branches e `merge` | ⭐ | ✅ |
+| 6 | Tratamento de erros + inverter o brilho e escolher os caracteres | Branch + merge, versão `v0.1` | ⭐ | ⬜ |
+| 7 | Guardar em `.txt` + gerar `print(r"...")` prontos a colar | Ignorar ficheiros gerados, issues | 🔸 | ⬜ |
+| 8 | README final, `requirements.txt`, licença | `pull`, `revert`, release `v1.0` | ⭐ | ⬜ |
+| Bónus | Versão colorida (ANSI) | — | ⚪ | ⬜ |
 
 ---
 
@@ -136,3 +135,136 @@ git tag fase-03
 git push origin fase-03
 git push gitlab fase-03
 ```
+
+---
+
+## Fase 4 — Largura como parâmetro e proporção automática
+
+**Objetivo:** quem chama a função escolhe a largura do desenho; a altura é calculada sozinha, para qualquer imagem manter a forma.
+
+**O que se aprendeu (Python):**
+- Parâmetro com **valor por omissão**: `def imagem_para_ascii(caminho, largura=80)`.
+- `foto.width` e `foto.height`: o tamanho da imagem em pixels.
+- Proporção: `altura = int(largura * (altura_da_imagem / largura_da_imagem) * 0.5)`. O `0.5` compensa os caracteres serem mais altos do que largos.
+- Uma pequena proteção com `if`, para a altura nunca ser 0.
+
+**O que se aprendeu (Git):**
+- `git restore <ficheiro>`: **deita fora** as alterações ainda não guardadas e volta à versão do último commit. Não tem volta atrás.
+- `git restore --staged <ficheiro>`: tira o ficheiro do staging (desfaz o `git add`), sem perder as alterações.
+
+**Comandos Git:**
+```bash
+git status
+git diff
+git restore --staged README.md
+git restore README.md
+git add .
+git commit -m "Fase 4: largura como parâmetro e altura proporcional"
+git push origin
+git push gitlab
+git tag fase-04
+git push origin fase-04
+git push gitlab fase-04
+```
+
+---
+
+## Fase 5 — Biblioteca e menu
+
+**Objetivo:** dar ao projeto a estrutura de uma biblioteca. A função fica no seu próprio módulo (`ascii_art.py`), que qualquer programa pode importar, e o `main.py` tem o menu para escolher a imagem pelo número.
+
+```
+imagem-ascii/
+├── ascii_art.py   → a função imagem_para_ascii (a "biblioteca")
+├── main.py        → o programa: lista as imagens e deixa escolher
+└── imagens/
+```
+
+**O que se aprendeu (Python):**
+- Separar a lógica (`ascii_art.py`) do programa que fala com o utilizador (`main.py`).
+- `from ascii_art import imagem_para_ascii`: importar uma função do próprio projeto.
+- `if __name__ == "__main__":` para testes rápidos que só correm quando o ficheiro é executado diretamente.
+- `os.listdir()`, `.endswith()` e `os.path.join()` para trabalhar com a pasta das imagens.
+- O menu numerado com um dicionário e `enumerate()` (o padrão do Lib-Tech).
+
+**O que se aprendeu (Git):**
+- **Branches (ramos):** trabalhar numa cópia paralela (`biblioteca-menu`) sem mexer no `main`.
+- `git switch`: mudar de ramo (os ficheiros da pasta mudam com ele!).
+- `git mv`: mudar o nome de um ficheiro, que o Git mostra como `renamed`.
+- `git merge`: juntar o ramo ao `main` (aqui, um *fast-forward*).
+- `git branch -d`: apagar um ramo já juntado.
+- A pasta `__pycache__/`, criada ao importar o módulo, fica de fora graças ao `.gitignore`.
+
+**Comandos Git:**
+```bash
+git switch -c biblioteca-menu
+git branch
+git mv conversor.py ascii_art.py
+git add .
+git commit -m "Separa a função no módulo ascii_art.py"
+git add .
+git commit -m "Cria o main.py com o menu para escolher a imagem"
+git switch main
+git merge biblioteca-menu
+git branch -d biblioteca-menu
+git push origin
+git push gitlab
+git tag fase-05
+git push origin fase-05
+git push gitlab fase-05
+```
+
+---
+
+# Fases planeadas
+
+---
+
+## Fase 6 — Erros e opções ⭐ *(~1 h)*
+
+**Objetivo:** o programa deixa de fechar com erro quando algo corre mal, e o desenho ganha opções.
+
+**Vai aprender (Python):**
+- `try/except` para `FileNotFoundError` e `UnidentifiedImageError` (ficheiro que não é uma imagem válida).
+- `raise ValueError` na função, quando a largura não faz sentido.
+- Pedir a largura com um `pedir_inteiro`, como no Exercício 42.
+- Novos parâmetros: `inverter=False` (para terminais de fundo claro) e `caracteres`.
+
+**Vai aprender (Git):**
+- Outro ciclo de branch → commit → merge, para fixar.
+- **Tag de versão** com descrição (`git tag -a v0.1`) e `git show`.
+
+---
+
+## Fase 7 — Levar o desenho para fora do terminal 🔸 *(~1 h)*
+
+**Objetivo:** guardar o desenho num `.txt` e gerar um ficheiro `.py` com os `print(r"...")` prontos a colar noutro código.
+
+**Vai aprender (Python):**
+- Escrever ficheiros com `open(..., "w", encoding="utf-8")` e o bloco `with`.
+- Gerar código Python a partir do desenho (e o caso das linhas que terminam com `\`).
+
+**Vai aprender (Git):**
+- Ignorar os ficheiros gerados (`saidas/`) no `.gitignore` e confirmar com `git check-ignore -v`.
+- **Issues:** registar uma tarefa no GitHub e fechá-la com `Closes #1` na mensagem do commit.
+
+---
+
+## Fase 8 — Publicação final ⭐ *(~1 h)*
+
+**Objetivo:** deixar o projeto pronto e com aspeto profissional para outras pessoas usarem.
+
+**Vai aprender (Python):**
+- `requirements.txt` (`pip install -r requirements.txt`).
+- README final: o que faz, instalação, uso como programa e como biblioteca.
+
+**Vai aprender (Git):**
+- Acrescentar a licença (MIT) pelo site e trazê-la para o computador com `git pull`.
+- `git revert`: desfazer um commit já enviado, sem apagar o histórico.
+- **Release `v1.0`** no GitHub e no GitLab.
+
+---
+
+## Bónus — Versão colorida ⚪
+
+Mostrar o desenho com as cores da imagem no terminal (códigos ANSI e `convert("RGB")`).
