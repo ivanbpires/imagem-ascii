@@ -1,4 +1,4 @@
-# main.py — o programa principal (FASE 6)
+# main.py — o programa principal (FASE 7)
 # aqui fica a parte que fala com o utilizador: o menu, as perguntas e as mensagens de erro
 
 import os
@@ -7,10 +7,12 @@ import os
 from PIL import UnidentifiedImageError
 # o erro que a Pillow levanta quando um ficheiro não é uma imagem válida
 
-from ascii_art import imagem_para_ascii
-# aqui importamos a nossa função do ficheiro ascii_art.py (sem o .py)
+from ascii_art import desenho_para_codigo, guardar_texto, imagem_para_ascii
+# aqui importamos as nossas funções do ficheiro ascii_art.py (sem o .py)
 
 PASTA_IMAGENS = "imagens"
+PASTA_SAIDAS = "saidas"
+# a pasta onde ficam os desenhos guardados (o .gitignore deixa-a de fora do repositório)
 EXTENSOES = (".png", ".jpg", ".jpeg", ".bmp", ".gif", ".webp")
 LARGURA_PADRAO = 80
 
@@ -66,6 +68,35 @@ def pedir_inverter():
     # a comparação já dá True ou False (como no verificar_idade do Exercício 35)
 
 
+def perguntar_guardar(nome, desenho):
+    """Pergunta se e como guardar o desenho, e guarda-o na pasta saidas/."""
+    print("Guardar o desenho?")
+    print("1 - Num ficheiro .txt")
+    print("2 - Num ficheiro .py (com os print prontos a colar)")
+    print("3 - Os dois")
+    escolha = input("Opção (Enter = não guardar): ").strip()
+
+    if escolha not in ("1", "2", "3"):
+        return
+        # Enter ou outra resposta: não guarda nada e sai da função
+
+    os.makedirs(PASTA_SAIDAS, exist_ok=True)
+    # cria a pasta saidas/ (o exist_ok=True evita o erro se ela já existir)
+
+    nome_base = os.path.splitext(nome)[0]
+    # .splitext separa o nome da extensão: "carinha.png" -> ("carinha", ".png") -> fica "carinha"
+
+    if escolha in ("1", "3"):
+        caminho = os.path.join(PASTA_SAIDAS, nome_base + ".txt")
+        guardar_texto(desenho, caminho)
+        print(f"Guardado em {caminho}")
+
+    if escolha in ("2", "3"):
+        caminho = os.path.join(PASTA_SAIDAS, nome_base + ".py")
+        guardar_texto(desenho_para_codigo(desenho), caminho)
+        print(f"Guardado em {caminho}")
+
+
 def main():
     while True:
         imagens = listar_imagens()
@@ -94,6 +125,7 @@ def main():
         else:
             print(desenho)
             # o else só corre se não houve erro no try
+            perguntar_guardar(nome, desenho)
 
 
 if __name__ == "__main__":
