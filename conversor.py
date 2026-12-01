@@ -1,5 +1,6 @@
-# aqui é o nosso conversor, faz parte da FASE 4 do projeto
-# agora a largura é escolhida por quem chama a função, e a altura é calculada sozinha
+# ascii_art.py — a nossa biblioteca (FASE 5)
+# aqui fica só a função que converte a imagem, sem menus nem input
+# assim qualquer outro programa pode importar e usar a função
 
 from PIL import Image
 # PIL é a biblioteca Pillow (instalada com o python -m pip install pillow)
@@ -55,10 +56,7 @@ def imagem_para_ascii(caminho, largura=80):
     # aqui a função devolve o desenho completo para quem chamou ela
 
 
-desenho = imagem_para_ascii("imagens/carinha.png")
-# aqui chamamos a função sem dizer a largura, então usa a de omissão (80)
-print(desenho)
-
-desenho_pequeno = imagem_para_ascii("imagens/carinha.png", largura=40)
-# aqui chamamos a mesma função, mas com largura 40: o desenho sai mais pequeno
-print(desenho_pequeno)
+if __name__ == "__main__":
+    # este bloco só corre quando executo este ficheiro diretamente (python ascii_art.py)
+    # quando o main.py faz o import, este teste não corre
+    print(imagem_para_ascii("imagens/carinha.png", largura=40))
