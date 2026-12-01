@@ -1,4 +1,4 @@
-# ascii_art.py — a nossa biblioteca (FASE 6)
+# ascii_art.py — a nossa biblioteca (FASE 7)
 # aqui fica só a função que converte a imagem, sem menus nem input
 # assim qualquer outro programa pode importar e usar a função
 
@@ -72,7 +72,38 @@ def imagem_para_ascii(caminho, largura=80, inverter=False, caracteres=CARACTERES
     # aqui a função devolve o desenho completo para quem chamou ela
 
 
+def guardar_texto(texto, caminho_ficheiro):
+    """Guarda um texto num ficheiro (cria-o ou substitui-o)."""
+    with open(caminho_ficheiro, "w", encoding="utf-8") as ficheiro:
+        ficheiro.write(texto)
+    # open(..., "w")     -> abre o ficheiro para ESCREVER (se já existir, é substituído)
+    # encoding="utf-8"   -> guarda bem os acentos e os caracteres especiais como ░▒▓█
+    # with ... as ficheiro -> abre o ficheiro e fecha-o sozinho no fim do bloco
+    # ficheiro.write()   -> escreve o texto lá dentro
+
+
+def desenho_para_codigo(desenho):
+    """Transforma o desenho em código Python: uma linha print(...) por cada linha do desenho."""
+    codigo = ""
+    # aqui começa vazio e vai juntar as linhas de código (o nosso acumulador)
+
+    for linha in desenho.splitlines():
+        # .splitlines() parte o texto nas quebras de linha: dá uma lista com cada linha do desenho
+        if '"' in linha or linha.endswith("\\"):
+            # casos especiais: a linha tem aspas, ou termina com uma barra \
+            # aqui não dá para usar o r"...", por isso cada barra e cada aspa leva uma barra antes
+            segura = linha.replace("\\", "\\\\").replace('"', '\\"')
+            codigo += f'print("{segura}")\n'
+        else:
+            codigo += f'print(r"{linha}")\n'
+            # o caso normal: print com raw string, tal como fizemos com o troféu
+
+    return codigo
+    # devolve o código completo, pronto a guardar num ficheiro .py ou a colar noutro código
+
+
 if __name__ == "__main__":
     # este bloco só corre quando executo este ficheiro diretamente (python ascii_art.py)
     print(imagem_para_ascii("imagens/carinha.png", largura=40))
     print(imagem_para_ascii("imagens/carinha.png", largura=40, inverter=True))
+    print(desenho_para_codigo(imagem_para_ascii("imagens/carinha.png", largura=20)))

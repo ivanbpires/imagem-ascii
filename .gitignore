@@ -1,4 +1,6 @@
 __pycache__/
 *.pyc
 .venv/
-.vscode/
+.vscode/git a
+imagens/testes/
+saidas/
