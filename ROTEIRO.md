@@ -18,8 +18,8 @@ Cada fase termina com um commit e uma tag (`fase-01`, `fase-02`, ...). Para ver 
 | 3 | Função que devolve o texto | Mensagens de commit e `log` | ⭐ | ✅ |
 | 4 | Largura e proporção como parâmetros | `restore` (desfazer antes do commit) | ⭐ | ✅ |
 | 5 | Biblioteca (`ascii_art.py`) + `main.py` com menu | `git mv`, branches e `merge` | ⭐ | ✅ |
-| 6 | Tratamento de erros + inverter o brilho e escolher os caracteres | Branch + merge, versão `v0.1` | ⭐ | ⬜ |
-| 7 | Guardar em `.txt` + gerar `print(r"...")` prontos a colar | Ignorar ficheiros gerados, issues | 🔸 | ⬜ |
+| 6 | Tratamento de erros + inverter o brilho e escolher os caracteres | Branch + merge, versão `v0.1` | ⭐ | ✅ |
+| 7 | Guardar em `.txt` + gerar `print(r"...")` prontos a colar | Ignorar ficheiros gerados, issues | 🔸 | ✅ |
 | 8 | README final, `requirements.txt`, licença | `pull`, `revert`, release `v1.0` | ⭐ | ⬜ |
 | Bónus | Versão colorida (ANSI) | — | ⚪ | ⬜ |
 
@@ -216,37 +216,83 @@ git push gitlab fase-05
 
 ---
 
+## Fase 6 — Erros e opções
+
+**Objetivo:** o programa deixa de fechar com erro quando algo corre mal, e o desenho ganha opções (largura escolhida pelo utilizador e modo para terminais de fundo claro).
+
+**O que se aprendeu (Python):**
+- `raise ValueError(...)` dentro da biblioteca: a função **recusa** valores sem sentido (largura menor que 1, menos de 2 caracteres).
+- `try / except / else` no `main.py`: `FileNotFoundError` (a imagem desapareceu) e `UnidentifiedImageError` (o ficheiro não é uma imagem válida).
+- A biblioteca **levanta** os erros; o programa que fala com o utilizador é que os **trata** e mostra uma mensagem.
+- `continue` dentro de um `while`, para voltar a perguntar.
+- Parâmetros novos com valor por omissão: `inverter=False` e `caracteres=CARACTERES_PADRAO`.
+- `[::-1]` para inverter a ordem dos caracteres.
+
+**O que se aprendeu (Git):**
+- Outro ciclo de **branch → commits → merge** (`erros-opcoes`).
+- **Tag anotada** (`git tag -a`), com descrição: a primeira versão "oficial", `v0.1`.
+- `git show v0.1`: ver os detalhes de uma tag.
+
+**Comandos Git:**
+```bash
+git switch -c erros-opcoes
+git add .
+git commit -m "Trata imagens inválidas e larguras erradas"
+git add .
+git commit -m "Acrescenta as opções de largura e de fundo claro"
+git switch main
+git merge erros-opcoes
+git branch -d erros-opcoes
+git push origin
+git push gitlab
+git tag fase-06
+git push origin fase-06
+git push gitlab fase-06
+git tag -a v0.1 -m "Primeira versão utilizável"
+git show v0.1
+git push origin v0.1
+git push gitlab v0.1
+```
+
+---
+
+## Fase 7 — Levar o desenho para fora do terminal
+
+**Objetivo:** depois de ver o desenho, o utilizador pode guardá-lo num `.txt` e/ou gerar um ficheiro `.py` com uma linha `print(r"...")` por cada linha do desenho, pronto a colar noutro código.
+
+**O que se aprendeu (Python):**
+- Escrever ficheiros: `with open(caminho, "w", encoding="utf-8") as ficheiro:` e `ficheiro.write(texto)`.
+- Porque é preciso o `encoding="utf-8"`: sem ele, o Windows não consegue guardar caracteres como `░▒▓█`.
+- `os.makedirs(pasta, exist_ok=True)` para criar a pasta `saidas/`.
+- `os.path.splitext()` para separar o nome da extensão.
+- `.splitlines()` para partir um texto nas quebras de linha.
+- Gerar código Python a partir de texto, com o caso especial das linhas com aspas ou que terminam com `\`.
+
+**O que se aprendeu (Git):**
+- **Issues:** registar uma tarefa no GitHub (issue `#1`) e fechá-la automaticamente com `Closes #1` na mensagem do commit.
+- Ignorar os ficheiros **gerados** pelo programa (`saidas/`) e confirmar com `git check-ignore -v`.
+
+**Comandos Git:**
+```bash
+git switch -c guardar-desenho
+git add .
+git commit -m "Acrescenta guardar_texto e desenho_para_codigo à biblioteca"
+git add .
+git commit -m "Pergunta se e como guardar o desenho (Closes #1)"
+git check-ignore -v saidas/carinha.txt
+git switch main
+git merge guardar-desenho
+git branch -d guardar-desenho
+git push origin
+git push gitlab
+git tag fase-07
+git push origin fase-07
+git push gitlab fase-07
+```
+
+---
+
 # Fases planeadas
-
----
-
-## Fase 6 — Erros e opções 
-
-**Objetivo:** o programa deixa de fechar com erro quando algo corre mal, e o desenho ganha opções.
-
-**Vai aprender (Python):**
-- `try/except` para `FileNotFoundError` e `UnidentifiedImageError` (ficheiro que não é uma imagem válida).
-- `raise ValueError` na função, quando a largura não faz sentido.
-- Pedir a largura com um `pedir_inteiro`, como no Exercício 42.
-- Novos parâmetros: `inverter=False` (para terminais de fundo claro) e `caracteres`.
-
-**Vai aprender (Git):**
-- Outro ciclo de branch → commit → merge, para fixar.
-- **Tag de versão** com descrição (`git tag -a v0.1`) e `git show`.
-
----
-
-## Fase 7 — Levar o desenho para fora do terminal 🔸 *(~1 h)*
-
-**Objetivo:** guardar o desenho num `.txt` e gerar um ficheiro `.py` com os `print(r"...")` prontos a colar noutro código.
-
-**Vai aprender (Python):**
-- Escrever ficheiros com `open(..., "w", encoding="utf-8")` e o bloco `with`.
-- Gerar código Python a partir do desenho (e o caso das linhas que terminam com `\`).
-
-**Vai aprender (Git):**
-- Ignorar os ficheiros gerados (`saidas/`) no `.gitignore` e confirmar com `git check-ignore -v`.
-- **Issues:** registar uma tarefa no GitHub e fechá-la com `Closes #1` na mensagem do commit.
 
 ---
 
