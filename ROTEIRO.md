@@ -220,7 +220,7 @@ git push gitlab fase-05
 
 ---
 
-## Fase 6 — Erros e opções ⭐ *(~1 h)*
+## Fase 6 — Erros e opções 
 
 **Objetivo:** o programa deixa de fechar com erro quando algo corre mal, e o desenho ganha opções.
 
