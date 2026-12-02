@@ -69,16 +69,24 @@ def pedir_inverter():
 
 
 def perguntar_guardar(nome, desenho):
-    """Pergunta se e como guardar o desenho, e guarda-o na pasta saidas/."""
+    """Pergunta se e como guardar o desenho, e guarda-o na pasta saidas/.
+
+    Devolve True se o utilizador escolheu sair do programa (opção 0).
+    """
     print("Guardar o desenho?")
     print("1 - Num ficheiro .txt")
     print("2 - Num ficheiro .py (com os print prontos a colar)")
     print("3 - Os dois")
-    escolha = input("Opção (Enter = não guardar): ").strip()
+    print("0 - Não, sair do programa")
+    escolha = input("Opção (Enter = não guardar e voltar ao menu): ").strip()
+
+    if escolha == "0":
+        return True
+        # a opção 0 avisa a main() de que é para sair
 
     if escolha not in ("1", "2", "3"):
-        return
-        # Enter ou outra resposta: não guarda nada e sai da função
+        return False
+        # Enter ou outra resposta: não guarda nada e volta ao menu
 
     os.makedirs(PASTA_SAIDAS, exist_ok=True)
     # cria a pasta saidas/ (o exist_ok=True evita o erro se ela já existir)
@@ -95,6 +103,9 @@ def perguntar_guardar(nome, desenho):
         caminho = os.path.join(PASTA_SAIDAS, nome_base + ".py")
         guardar_texto(desenho_para_codigo(desenho), caminho)
         print(f"Guardado em {caminho}")
+
+    return False
+    # guardou o que pediu e volta ao menu
 
 
 def main():
@@ -125,7 +136,11 @@ def main():
         else:
             print(desenho)
             # o else só corre se não houve erro no try
-            perguntar_guardar(nome, desenho)
+            sair = perguntar_guardar(nome, desenho)
+            if sair:
+                print("Até à próxima!")
+                break
+                # a opção 0 termina o programa
 
 
 if __name__ == "__main__":
